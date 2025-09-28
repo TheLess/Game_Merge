@@ -1,0 +1,56 @@
+{
+  "board": {
+    "rows": 9,
+    "cols": 7,
+    "generatorPos": { "row": 0, "col": 0 }
+  },
+  "items": [
+    { "id": 1, "name": "苹果", "level": 1, "color": "#e53e3e" },
+    { "id": 2, "name": "橙子", "level": 2, "color": "#dd6b20" },
+    { "id": 3, "name": "香蕉", "level": 3, "color": "#d69e2e" },
+    { "id": 4, "name": "葡萄", "level": 4, "color": "#38a169" },
+    { "id": 5, "name": "草莓", "level": 5, "color": "#3182ce" },
+    { "id": 6, "name": "蓝莓", "level": 6, "color": "#805ad5" },
+    { "id": 7, "name": "樱桃", "level": 7, "color": "#d53f8c" },
+    { "id": 8, "name": "芒果", "level": 8, "color": "#319795" },
+    { "id": 9, "name": "菠萝", "level": 9, "color": "#f56500" },
+    { "id": 10, "name": "西瓜", "level": 10, "color": "#22543d" }
+  ],
+  "weights": [
+    { "itemId": 1, "weight": 84 },
+    { "itemId": 2, "weight": 10 },
+    { "itemId": 3, "weight": 5 },
+    { "itemId": 4, "weight": 1 }
+  ],
+  "orders": {
+    "countRange": { "min": 2, "max": 4 },
+    "itemTypesRange": { "min": 1, "max": 3 },
+    "itemQuantityRange": { "min": 1, "max": 3 },
+    "itemSelectionLimit": 6,
+    "rewardMultiplier": 2
+  },
+  "scoring": {
+    "mergeMultiplier": 10,
+    "levelUpInterval": 1000
+  },
+  "animations": {
+    "spawnDuration": 600,
+    "mergeDuration": 800,
+    "messageDuration": 3000,
+    "levelUpDuration": 1000
+  },
+  "demo": {
+    "stepInterval": 1000,
+    "messageIntervals": [1000, 2000, 3000, 4000]
+  },
+  "ui": {
+    "messagePosition": { "top": "20px", "right": "20px" },
+    "modalMaxWidth": "600px",
+    "gridGap": "5px"
+  },
+  "hotkeys": {
+    "generate": [" ", "Enter"],
+    "refreshOrders": ["r", "R"],
+    "help": ["h", "H"]
+  }
+}

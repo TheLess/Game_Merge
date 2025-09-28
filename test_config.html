@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>配置系统测试</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 游戏配置系统测试</h1>
+        
+        <div class="test-section">
+            <h2>配置系统状态</h2>
+            <div id="configStatus"></div>
+            <button onclick="testConfigSystem()">测试配置系统</button>
+        </div>
+
+        <div class="test-section">
+            <h2>配置项验证</h2>
+            <div id="configValidation"></div>
+            <button onclick="validateConfig()">验证配置</button>
+        </div>
+
+        <div class="test-section">
+            <h2>配置读取测试</h2>
+            <div id="configReadTest"></div>
+            <button onclick="testConfigRead()">测试配置读取</button>
+        </div>
+
+        <div class="test-section">
+            <h2>配置修改测试</h2>
+            <div id="configModifyTest"></div>
+            <button onclick="testConfigModify()">测试配置修改</button>
+        </div>
+
+        <div class="test-section">
+            <h2>当前配置导出</h2>
+            <div id="configExport"></div>
+            <button onclick="exportConfig()">导出当前配置</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        function addResult(containerId, message, type = 'success') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${type}`;
+            result.textContent = message;
+            container.appendChild(result);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        function testConfigSystem() {
+            clearResults('configStatus');
+            
+            try {
+                // 测试配置实例是否存在
+                if (typeof gameConfig === 'undefined') {
+                    addResult('configStatus', '❌ 配置实例不存在', 'error');
+                    return;
+                }
+                
+                addResult('configStatus', '✅ 配置实例创建成功');
+                
+                // 测试基本方法
+                if (typeof gameConfig.get === 'function') {
+                    addResult('configStatus', '✅ get方法可用');
+                } else {
+                    addResult('configStatus', '❌ get方法不可用', 'error');
+                }
+                
+                if (typeof gameConfig.set === 'function') {
+                    addResult('configStatus', '✅ set方法可用');
+                } else {
+                    addResult('configStatus', '❌ set方法不可用', 'error');
+                }
+                
+                if (typeof gameConfig.loadFromFile === 'function') {
+                    addResult('configStatus', '✅ loadFromFile方法可用');
+                } else {
+                    addResult('configStatus', '❌ loadFromFile方法不可用', 'error');
+                }
+                
+            } catch (error) {
+                addResult('configStatus', `❌ 配置系统错误: ${error.message}`, 'error');
+            }
+        }
+
+        function validateConfig() {
+            clearResults('configValidation');
+            
+            try {
+                const validation = gameConfig.validate();
+                
+                if (validation.isValid) {
+                    addResult('configValidation', '✅ 配置验证通过');
+                } else {
+                    addResult('configValidation', '❌ 配置验证失败', 'error');
+                    validation.errors.forEach(error => {
+                        addResult('configValidation', `错误: ${error}`, 'error');
+                    });
+                }
+                
+                if (validation.warnings.length > 0) {
+                    validation.warnings.forEach(warning => {
+                        addResult('configValidation', `警告: ${warning}`, 'warning');
+                    });
+                }
+                
+            } catch (error) {
+                addResult('configValidation', `❌ 验证过程出错: ${error.message}`, 'error');
+            }
+        }
+
+        function testConfigRead() {
+            clearResults('configReadTest');
+            
+            try {
+                // 测试各种配置项读取
+                const testCases = [
+                    { path: 'board.rows', expected: 9 },
+                    { path: 'board.cols', expected: 7 },
+                    { path: 'items', expectedType: 'object' },
+                    { path: 'orders.countRange.min', expected: 2 },
+                    { path: 'orders.countRange.max', expected: 4 },
+                    { path: 'scoring.mergeMultiplier', expected: 10 },
+                    { path: 'animations.spawnDuration', expected: 600 }
+                ];
+                
+                testCases.forEach(testCase => {
+                    const value = gameConfig.get(testCase.path);
+                    
+                    if (testCase.expected !== undefined) {
+                        if (value === testCase.expected) {
+                            addResult('configReadTest', `✅ ${testCase.path}: ${value}`);
+                        } else {
+                            addResult('configReadTest', `❌ ${testCase.path}: 期望 ${testCase.expected}, 实际 ${value}`, 'error');
+                        }
+                    } else if (testCase.expectedType) {
+                        if (typeof value === testCase.expectedType) {
+                            addResult('configReadTest', `✅ ${testCase.path}: 类型正确 (${testCase.expectedType})`);
+                        } else {
+                            addResult('configReadTest', `❌ ${testCase.path}: 期望类型 ${testCase.expectedType}, 实际 ${typeof value}`, 'error');
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                addResult('configReadTest', `❌ 配置读取测试出错: ${error.message}`, 'error');
+            }
+        }
+
+        function testConfigModify() {
+            clearResults('configModifyTest');
+            
+            try {
+                // 备份原始值
+                const originalValue = gameConfig.get('scoring.mergeMultiplier');
+                
+                // 测试修改
+                gameConfig.set('scoring.mergeMultiplier', 15);
+                const newValue = gameConfig.get('scoring.mergeMultiplier');
+                
+                if (newValue === 15) {
+                    addResult('configModifyTest', '✅ 配置修改成功');
+                } else {
+                    addResult('configModifyTest', '❌ 配置修改失败', 'error');
+                }
+                
+                // 恢复原始值
+                gameConfig.set('scoring.mergeMultiplier', originalValue);
+                const restoredValue = gameConfig.get('scoring.mergeMultiplier');
+                
+                if (restoredValue === originalValue) {
+                    addResult('configModifyTest', '✅ 配置恢复成功');
+                } else {
+                    addResult('configModifyTest', '❌ 配置恢复失败', 'error');
+                }
+                
+                // 测试嵌套路径设置
+                gameConfig.set('test.nested.value', 'test123');
+                const nestedValue = gameConfig.get('test.nested.value');
+                
+                if (nestedValue === 'test123') {
+                    addResult('configModifyTest', '✅ 嵌套路径设置成功');
+                } else {
+                    addResult('configModifyTest', '❌ 嵌套路径设置失败', 'error');
+                }
+                
+            } catch (error) {
+                addResult('configModifyTest', `❌ 配置修改测试出错: ${error.message}`, 'error');
+            }
+        }
+
+        function exportConfig() {
+            clearResults('configExport');
+            
+            try {
+                const configJson = gameConfig.exportConfig();
+                const pre = document.createElement('pre');
+                pre.textContent = configJson;
+                document.getElementById('configExport').appendChild(pre);
+                
+                addResult('configExport', '✅ 配置导出成功');
+                
+                // 提供下载功能
+                const blob = new Blob([configJson], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'game_config_export.json';
+                a.textContent = '📥 下载配置文件';
+                a.style.display = 'block';
+                a.style.marginTop = '10px';
+                document.getElementById('configExport').appendChild(a);
+                
+            } catch (error) {
+                addResult('configExport', `❌ 配置导出出错: ${error.message}`, 'error');
+            }
+        }
+
+        // 页面加载时自动运行基本测试
+        window.addEventListener('DOMContentLoaded', () => {
+            testConfigSystem();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二合游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>二合游戏</h1>
+            <div class="score-board">
+                <div class="score">得分: <span id="score">0</span></div>
+                <div class="level">等级: <span id="level">1</span></div>
+                <button id="helpBtn" class="help-btn" title="按H键或点击查看帮助">❓</button>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <!-- 左侧：游戏棋盘 -->
+            <div class="board-container">
+                <h2>游戏棋盘 (9×7)</h2>
+                <div class="board" id="gameBoard">
+                    <!-- 棋盘格子将通过JavaScript生成 -->
+                </div>
+                <div class="generator-controls">
+                    <button id="generateBtn" class="generate-btn">生成物品</button>
+                    <button id="demoBtn" class="demo-btn">演示模式</button>
+                    <div class="generator-info">
+                        <span>生成器位置: (1,1) | 快捷键: 空格/回车</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：订单和配置 -->
+            <div class="side-panel">
+                <!-- 订单系统 -->
+                <div class="orders-section">
+                    <h2>订单</h2>
+                    <div id="ordersList" class="orders-list">
+                        <!-- 订单将通过JavaScript生成 -->
+                    </div>
+                    <button id="refreshOrdersBtn" class="refresh-btn">刷新订单</button>
+                </div>
+
+                <!-- 物品库存 -->
+                <div class="inventory-section">
+                    <h2>物品库存</h2>
+                    <div id="inventory" class="inventory">
+                        <!-- 库存将通过JavaScript更新 -->
+                    </div>
+                </div>
+
+                <!-- 物品配置 -->
+                <div class="config-section">
+                    <h2>游戏配置</h2>
+                    <button id="loadConfigBtn" class="config-btn">加载配置</button>
+                    <input type="file" id="configFile" accept=".json,.csv" style="display: none;">
+                    <div class="config-info">
+                        <p>支持JSON格式的物品配置文件</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <h3>游戏说明</h3>
+            <ul>
+                <li>点击"生成物品"按钮在生成器位置创建新物品</li>
+                <li>拖拽相同的物品到一起进行合成</li>
+                <li>完成订单要求的物品组合来获得分数</li>
+                <li>物品等级越高，分数越多</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

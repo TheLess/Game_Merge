@@ -1,0 +1,517 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #4a5568;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.score-board {
+    display: flex;
+    gap: 30px;
+}
+
+.score, .level {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1em;
+    box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+}
+
+.help-btn {
+    background: linear-gradient(45deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+}
+
+.help-btn:hover {
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+}
+
+/* 游戏区域布局 */
+.game-area {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.board-container {
+    flex: 2;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.side-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 棋盘样式 */
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 3px;
+    background: #2d3748;
+    padding: 10px;
+    border-radius: 10px;
+    aspect-ratio: 7/9;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.cell {
+    background: #4a5568;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 50px;
+}
+
+.cell:hover {
+    background: #5a6578;
+    transform: scale(1.05);
+}
+
+.cell.generator {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    border: 3px solid #f59e0b;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.cell.occupied {
+    background: linear-gradient(45deg, #48bb78, #38a169);
+}
+
+/* 物品样式 */
+.item {
+    width: 90%;
+    height: 90%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    cursor: grab;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.item:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.item.dragging {
+    opacity: 0.7;
+    transform: rotate(5deg);
+}
+
+/* 不同等级物品的颜色 */
+.item.level-1 { background: linear-gradient(45deg, #e53e3e, #c53030); }
+.item.level-2 { background: linear-gradient(45deg, #dd6b20, #c05621); }
+.item.level-3 { background: linear-gradient(45deg, #d69e2e, #b7791f); }
+.item.level-4 { background: linear-gradient(45deg, #38a169, #2f855a); }
+.item.level-5 { background: linear-gradient(45deg, #3182ce, #2c5282); }
+.item.level-6 { background: linear-gradient(45deg, #805ad5, #6b46c1); }
+.item.level-7 { background: linear-gradient(45deg, #d53f8c, #b83280); }
+.item.level-8 { background: linear-gradient(45deg, #319795, #2c7a7b); }
+
+/* 控制按钮 */
+.generator-controls {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.generate-btn, .demo-btn {
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 10px;
+}
+
+.generate-btn {
+    background: linear-gradient(45deg, #48bb78, #38a169);
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+.demo-btn {
+    background: linear-gradient(45deg, #805ad5, #6b46c1);
+    box-shadow: 0 4px 15px rgba(128, 90, 213, 0.3);
+}
+
+.generate-btn:hover, .demo-btn:hover {
+    transform: translateY(-2px);
+}
+
+.generate-btn:hover {
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+}
+
+.demo-btn:hover {
+    box-shadow: 0 6px 20px rgba(128, 90, 213, 0.4);
+}
+
+.generate-btn:active, .demo-btn:active {
+    transform: translateY(0);
+}
+
+.generator-info {
+    margin-top: 10px;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* 侧边栏样式 */
+.orders-section, .inventory-section, .config-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.orders-section h2, .inventory-section h2, .config-section h2 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+/* 订单样式 */
+.order {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.order:hover {
+    border-color: #4299e1;
+    transform: translateY(-2px);
+}
+
+.order.completed {
+    background: #c6f6d5;
+    border-color: #38a169;
+}
+
+.order-title {
+    font-weight: bold;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.order-requirements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.requirement {
+    background: #edf2f7;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    color: #4a5568;
+}
+
+.order-reward {
+    color: #d69e2e;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.complete-btn {
+    background: linear-gradient(45deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+}
+
+.complete-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+}
+
+.complete-btn:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 库存样式 */
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+}
+
+.inventory-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.inventory-count {
+    font-size: 0.7em;
+    margin-top: 2px;
+}
+
+/* 配置区域样式 */
+.config-btn, .refresh-btn {
+    background: linear-gradient(45deg, #805ad5, #6b46c1);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.config-btn:hover, .refresh-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(128, 90, 213, 0.3);
+}
+
+.config-info {
+    font-size: 0.8em;
+    color: #666;
+    text-align: center;
+}
+
+/* 游戏说明 */
+.instructions {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.instructions h3 {
+    color: #4a5568;
+    margin-bottom: 15px;
+}
+
+.instructions ul {
+    list-style-position: inside;
+    color: #666;
+    line-height: 1.6;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-area {
+        flex-direction: column;
+    }
+    
+    .board {
+        max-width: 100%;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .score-board {
+        justify-content: center;
+    }
+}
+
+/* 拖拽效果 */
+.cell.drag-over {
+    background: #68d391 !important;
+    border: 2px dashed #38a169;
+    transform: scale(1.05);
+}
+
+.cell.drag-over.generator {
+    background: linear-gradient(45deg, #68d391, #48bb78) !important;
+}
+
+/* 动画效果 */
+@keyframes merge-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.item.merging {
+    animation: merge-animation 0.5s ease-in-out;
+}
+
+@keyframes spawn-animation {
+    0% { 
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% { 
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.item.spawning {
+    animation: spawn-animation 0.6s ease-out;
+}
+
+@keyframes completion-effect {
+    0% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(72, 187, 120, 0.7);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(72, 187, 120, 0.7);
+    }
+    100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(72, 187, 120, 0.7);
+    }
+}
+
+.order.completing {
+    animation: completion-effect 0.8s ease-out;
+}
+
+/* 消息提示动画 */
+@keyframes slideIn {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes levelUp {
+    0% { 
+        transform: scale(1);
+        color: inherit;
+    }
+    25% { 
+        transform: scale(1.3);
+        color: #ffd700;
+        text-shadow: 0 0 10px #ffd700;
+    }
+    50% { 
+        transform: scale(1.1);
+        color: #ffd700;
+        text-shadow: 0 0 15px #ffd700;
+    }
+    100% { 
+        transform: scale(1);
+        color: inherit;
+        text-shadow: none;
+    }
+}
+
+/* 模态框动画 */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+    0% { 
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
