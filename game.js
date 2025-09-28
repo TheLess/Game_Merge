@@ -335,10 +335,25 @@ class MergeGame {
         const rewardMultiplier = orderConfig.rewardMultiplier;
         
         const itemCount = Math.floor(Math.random() * (itemTypesRange.max - itemTypesRange.min + 1)) + itemTypesRange.min;
+        const usedItems = new Set(); // 防止重复选择相同物品
         
         for (let i = 0; i < itemCount; i++) {
             const availableItems = Math.min(itemSelectionLimit, this.itemConfig.length);
-            const randomItem = this.itemConfig[Math.floor(Math.random() * availableItems)];
+            let randomItem;
+            let attempts = 0;
+            
+            // 尝试选择未使用的物品，最多尝试10次
+            do {
+                randomItem = this.itemConfig[Math.floor(Math.random() * availableItems)];
+                attempts++;
+            } while (usedItems.has(randomItem.id) && attempts < 10);
+            
+            // 如果所有物品都已使用，跳出循环
+            if (usedItems.has(randomItem.id)) {
+                break;
+            }
+            
+            usedItems.add(randomItem.id);
             const quantity = Math.floor(Math.random() * (itemQuantityRange.max - itemQuantityRange.min + 1)) + itemQuantityRange.min;
             requirements.push({
                 itemId: randomItem.id,
