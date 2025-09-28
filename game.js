@@ -145,6 +145,7 @@ class MergeGame {
             this.board[this.generatorPos.row][this.generatorPos.col] = itemId;
             this.updateBoard();
             this.updateInventory();
+            this.updateOrdersDisplay(); // 更新订单状态
         }
     }
     
@@ -210,6 +211,7 @@ class MergeGame {
         this.draggedFromCell = null;
         this.updateBoard();
         this.updateInventory();
+        this.updateOrdersDisplay(); // 更新订单状态
         this.updateDisplay();
     }
     
@@ -293,6 +295,8 @@ class MergeGame {
             }
         }
         
+        console.log('库存更新完成:', Array.from(this.inventory.entries()));
+        
         // 更新显示
         const inventoryElement = document.getElementById('inventory');
         inventoryElement.innerHTML = '';
@@ -309,6 +313,8 @@ class MergeGame {
                 inventoryElement.appendChild(inventoryItem);
             }
         });
+        
+        // 注意：不在这里调用updateOrdersDisplay，避免循环调用
     }
     
     // 生成随机订单
@@ -404,10 +410,18 @@ class MergeGame {
     
     // 检查是否可以完成订单
     canCompleteOrder(order) {
-        return order.requirements.every(req => {
+        console.log('检查订单完成条件:', order.title);
+        console.log('订单需求:', order.requirements);
+        console.log('当前库存:', Array.from(this.inventory.entries()));
+        
+        const result = order.requirements.every(req => {
             const available = this.inventory.get(req.itemId) || 0;
+            console.log(`物品 ${req.name} (ID:${req.itemId}): 需要 ${req.quantity}, 拥有 ${available}`);
             return available >= req.quantity;
         });
+        
+        console.log('订单可完成:', result);
+        return result;
     }
     
     // 完成订单
@@ -572,6 +586,7 @@ class MergeGame {
                                 this.score += mergedItem * mergeMultiplier;
                                 this.updateBoard();
                                 this.updateInventory();
+                                this.updateOrdersDisplay(); // 更新订单状态
                                 this.updateDisplay();
                                 this.showMessage('🔄 自动合成成功！', 'info');
                                 return;
@@ -712,10 +727,32 @@ class MergeGame {
     }
 }
 
+// 调试函数：手动检查订单状态
+function debugOrderStatus() {
+    if (!game) {
+        console.log('游戏未初始化');
+        return;
+    }
+    
+    console.log('=== 订单调试信息 ===');
+    console.log('当前订单数量:', game.orders.length);
+    console.log('当前库存:', Array.from(game.inventory.entries()));
+    
+    game.orders.forEach((order, index) => {
+        console.log(`\n订单 ${index + 1}: ${order.title}`);
+        console.log('需求:', order.requirements);
+        console.log('是否可完成:', game.canCompleteOrder(order));
+        console.log('是否已完成:', order.completed);
+    });
+}
+
 // 初始化游戏
 let game;
 document.addEventListener('DOMContentLoaded', () => {
     game = new MergeGame();
-    // 导出游戏实例供调试使用
+    // 导出游戏实例和调试函数供调试使用
     window.game = game;
+    window.debugOrderStatus = debugOrderStatus;
+    
+    console.log('游戏已加载，可以在控制台使用 debugOrderStatus() 来调试订单状态');
 });
